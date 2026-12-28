@@ -29,3 +29,5 @@ main,.site-header,.site-footer{overflow-wrap:anywhere}
 .provenance strong{overflow-wrap:anywhere}
 @media(max-width:650px){.study-summary dl>div{flex-wrap:wrap}.stage-tag{max-width:100%}}
 .site-footer{color:#526778}
+
+.hero-aside .weather-key{margin:0 0 1rem;font-size:.86rem;line-height:1.6;color:var(--muted)}.weather-key>div{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.6rem;margin:.45rem 0}.weather-key dt{font-weight:700;color:#0d7069}.weather-key dd{margin:0}
