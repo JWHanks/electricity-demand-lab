@@ -1,0 +1,13 @@
+procedure,frequency,source_version,window,weather,definition,display_role,information_set,evidence_vintage
+NAIVE,M,S2-CGL-v1,10y,R20,cyclical last 12,mandatory benchmark; window affects source experiment,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+D-LIN,M,S2-CGL-v1,10y,R20,calendar/trend/weather original archive,archival reference,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+C1,M,"PI-1 fixed blend, CGL lineage",10y,R20,equal archived D-LIN and NAIVE,frozen h24 challenger; other horizons diagnostic,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+AR-D1,M,S2-AE-v1,10y,R20,original AR-D1 archived endpoints,h1 challenger only; other horizons diagnostic,normal_weather_sales,"PI-1 archived revised-vintage development predictions, targets through 2024"
+AR-D12,M,S2-AE-v1,10y,R20,original AR-D12 archived endpoints,archival reference,normal_weather_sales,"PI-1 archived revised-vintage development predictions, targets through 2024"
+B0_MIX,M,S2-BI-v1 + WN-1 sensitivity,10y,MIX,"fixed saved B0 parameters, archived normal inputs",failed CE4 conventional reference,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+B0_R20,M,S2-BI-v1,10y,R20,fixed saved B0 parameters,conventional reference,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+CAL-DAMP_MIX,M,S2-SS-v1 + WN-1 sensitivity,expanding,MIX,original saved CAL-DAMP state/parameters,scoped challenger IN/MW5/US,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+CAL-DAMP_R20,M,S2-SS-v1,expanding,R20,original saved CAL-DAMP state/parameters,scoped challenger; native 90 only,weather_normal,"PI-1 archived revised-vintage development predictions, targets through 2024"
+NAIVE,A,4C-v1,expanding,not applicable,last annual value,"independent annual reference, six geographies excluding MW5",independent annual target-year sales; no future exogenous input,"PI-1 archived revised-vintage development predictions, targets through 2024"
+ETS-DAMP,A,4C-v1,expanding,not applicable,original saved damped ETS,annual archival comparator,independent annual target-year sales; no future exogenous input,"PI-1 archived revised-vintage development predictions, targets through 2024"
+C3,A,"PI-1 fixed blend, 4C-v1 lineage",expanding,not applicable,equal saved NAIVE and ETS-DAMP,frozen h1 challenger; longer leads archival diagnostic,independent annual target-year sales; no future exogenous input,"PI-1 archived revised-vintage development predictions, targets through 2024"

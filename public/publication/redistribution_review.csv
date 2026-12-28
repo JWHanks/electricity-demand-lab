@@ -1,0 +1,5 @@
+material,basis,status,exclusions
+EIA accepted state/monthly/annual observations,Existing federal-agency numeric public-data archive; keep agency attribution and vintage,publication candidate,No utility/customer identity or ownership/merger detail exported
+NOAA nClimDiv weather,Existing federal-agency numeric public-data archive; keep NOAA attribution and geographic definition,publication candidate,No new station or third-party weather archive
+"Project-derived forecasts, scores and diagnostics",Existing project research outputs; publication authorized only after later release approval,"publication candidate, not operationally validated","No employer data, private Scenario Lab, credentials, raw databases or estimation scripts"
+Third-party economics/publications/code,Not needed for required extract release; no blanket license assigned,excluded or metadata-only lineage,No redistribution of full external publications or model software

@@ -1,0 +1,9 @@
+import {defineConfig} from 'vite';
+import {resolve} from 'node:path';
+export default defineConfig({
+  base: process.env.SITE_BASE || '/',
+  build: {
+    target: 'es2022',
+    rolldownOptions: { input: Object.fromEntries(['index.html','data/index.html','weather/index.html','forecast/index.html','methods/index.html'].map(p => [p,resolve(process.cwd(),p)])) }
+  }
+});
