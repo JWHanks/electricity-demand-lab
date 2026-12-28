@@ -4,7 +4,7 @@ Independent public-data research on electricity demand, weather normals and fore
 
 ## Repository status
 
-A9 accepted with documented limitations. Reviewed application: 0.9.0-rc.1. This repository stores the reviewed source and public-safe publication extracts. GitHub Pages is not enabled; there are no active deployment workflows. Public web hosting requires separate authorization.
+A9 accepted with documented limitations. Application: 0.9.0-rc.1; A10 public release authorized and deployed on 27 December 2026. Live website: https://zorinth.github.io/electricity-demand-lab/ . This repository stores the reviewed source and public-safe publication extracts. See [release verification](docs/A10_Release_Verification.md) for the exact deployed commit, checks and remaining review items.
 
 ## Run locally
 
@@ -28,13 +28,13 @@ Research inputs, model dispositions, saved scores, bounds and interpretations ar
 
 ## Build controls
 
-Default builds exclude QA pages and diagnostic globals. `VITE_QA=true` enables a local verification build only. `PUBLIC_RELEASE=true` changes candidate labeling for a separately approved release build; it does not create a repository, enable Pages or deploy anything. Do not enable public hosting or add deployment workflows without approval.
+Default builds exclude QA pages and diagnostic globals. `VITE_QA=true` enables a local verification build only. `PUBLIC_RELEASE=true` changes candidate labeling for a separately approved release build; it does not create a repository, enable Pages or deploy anything. The authorized Pages workflow at `.github/workflows/pages.yml` runs only through `workflow_dispatch` on `main`; ordinary pushes do not publish. To deploy a reviewed revision, run “Publish reviewed Electricity Demand Lab” from Actions. It uses pinned actions, Node 24, `npm ci`, tests, the public subdirectory build, immutable-data checks and separate deployment permissions.
 
 ## Verification and limitations
 
 Automated checks: 39 tests; 9,040 static checks per root/subdirectory build, including 4,392 immutable publication hashes; source-value, scale, matching and timing-cutoff audits. Guided Chrome, Firefox and physical iPhone Safari functional checks plus native Firefox zoom, keyboard and basic Windows Narrator smoke checks were completed. Local uncached/cached Firefox network Finish samples were 596/751ms; these are not full-rendering or public/mobile-network benchmarks.
 
-Desktop Safari was unavailable. Exhaustive accessibility/current-version coverage and controlled cold/mobile rendering/interaction performance remain incomplete. Real-host logged-out HTTPS, gzip headers and download-filename checks have not yet occurred. Missing favicon is cosmetic. These limitations were explicitly accepted for A9; public hosting remains a separate decision.
+Desktop Safari was unavailable. Exhaustive accessibility/current-version coverage and controlled cold/mobile rendering/interaction performance remain incomplete. A10 anonymous HTTPS checks passed for all five routes and 20 representative compressed data/download files, with all sampled publication bytes matching the accepted package. Live Chrome laboratory views and CSV contents passed smoke checks. A final live Firefox/iPhone check and OS-visible download filenames remain user review items. Missing favicon is cosmetic. These limitations were explicitly accepted for A9; A10 publication was separately authorized. The public site does not depend on Google/ChatGPT authentication.
 
 ## Attribution
 
