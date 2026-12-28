@@ -2,7 +2,9 @@
 
 Release date: 27 December 2026 (America/New_York). Deployment: 28 December 2026, approximately 01:04 UTC.
 
-Website: https://zorinth.github.io/electricity-demand-lab/
+Website: https://jwhanks.github.io/electricity-demand-lab/
+
+Account renamed from Zorinth to JWHanks after the initial release. The website and workflow links above/below use the current account. The release identities and checks below describe the original A10 deployment; later chart fixes remain in subsequent commits. The former zorinth.github.io address does not redirect.
 
 ## Release identity
 
@@ -11,7 +13,7 @@ Website: https://zorinth.github.io/electricity-demand-lab/
 - Uploaded A9 content commit: bb23ce485e0bea764482138fd964fae1e24093d3.
 - Uploaded A9 tree: 9eda065e22cfe1b05fa3edde3fefd40160480dec, identical to the verified 4,443-file / 191,273,916-byte package.
 - Deployed source commit: c75aad2dc34df5f5c0dd4dde3734a987601083b8.
-- Successful manual workflow: https://github.com/Zorinth/electricity-demand-lab/actions/runs/52199392268
+- Successful manual workflow: https://github.com/JWHanks/electricity-demand-lab/actions/runs/52199392268
 - Pages artifact: 18012375348, 185,790,107 bytes; SHA256 de269d41d99b56ab06ad72567dcdfe359e393eaae7243dd44fe39931c44e05fd.
 - Artifact expires 29 December 2026 at 01:03:53 UTC; do not treat it as permanent rollback storage. Source and lockfile remain in Git.
 - Live build-meta.json identifies this exact source commit, public_release=true and base=/electricity-demand-lab/.

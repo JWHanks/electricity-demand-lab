@@ -4,7 +4,7 @@ Independent public-data research on electricity demand, weather normals and fore
 
 ## Repository status
 
-A9 accepted with documented limitations. Application: 0.9.0-rc.1; A10 public release authorized and deployed on 27 December 2026. Live website: https://zorinth.github.io/electricity-demand-lab/ . This repository stores the reviewed source and public-safe publication extracts. See [release verification](docs/A10_Release_Verification.md) for the exact deployed commit, checks and remaining review items.
+A9 accepted with documented limitations. Application: 0.9.0-rc.1; A10 public release authorized and deployed on 27 December 2026. Live website: https://jwhanks.github.io/electricity-demand-lab/ . This repository stores the reviewed source and public-safe publication extracts. See [release verification](docs/A10_Release_Verification.md) for the exact deployed commit, checks and remaining review items.
 
 ## Run locally
 
