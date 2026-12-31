@@ -1,0 +1,24 @@
+{
+  "supported": [
+    "Alternative inputs move expected planning sales by tens of GWh in this case.",
+    "Primary annual GBC RMSE is 1.253% below R20; T40 0.387% below; MIX 1.123% above.",
+    "All three alternatives worsen primary summer RMSE.",
+    "Results depend on sales estimation window and target years.",
+    "E=W+R exactly, but RMSEs do not add."
+  ],
+  "not_supported": [
+    "Operational AES forecast superiority",
+    "Robust universal winner or significant superiority",
+    "kWh/cost savings from forecast accuracy",
+    "Independent confirmation or untouched holdout",
+    "Calibrated sales intervals"
+  ],
+  "evidence": [
+    "results/metrics.csv",
+    "results/annual_summer_predictions.csv",
+    "results/status.csv",
+    "results/validation.json",
+    "results/independent_verification.json"
+  ],
+  "next": "SI-6"
+}

@@ -1,0 +1,33 @@
+sample,candidate,control,origins,block,gate,RMSE_ratio,skill_pct,interval_low,interval_high,status,formal_1pct_equivalence
+ALL,MIX,R20,30,5,20,0.9260246034037192,7.397539659628083,0.8850935246134592,0.9692972789449102,98.75% basic interval; four-contrast family95% nominal; conditional historical,False
+ALL,T30,R20,30,5,20,0.9126132760484874,8.738672395151259,0.8280510184086292,1.0109748357926662,98.75% basic interval; four-contrast family95% nominal; conditional historical,False
+ALL,LLR20,R20,30,5,20,1.0305879868547316,-3.058798685473163,0.9242620261482792,1.1805571136948445,98.75% basic interval; four-contrast family95% nominal; conditional historical,False
+ALL,GBC-EW10-30,TEMP-EW10-30,30,5,20,0.8739058704230582,12.609412957694175,0.8154025372151955,0.9340617103923812,98.75% basic interval; four-contrast family95% nominal; conditional historical,False
+ALL,MIX,R20,30,10,40,0.9260246034037192,7.397539659628083,,,withheld:prespecified sample-size/contiguity gate,False
+ALL,T30,R20,30,10,40,0.9126132760484874,8.738672395151259,,,withheld:prespecified sample-size/contiguity gate,False
+ALL,LLR20,R20,30,10,40,1.0305879868547316,-3.058798685473163,,,withheld:prespecified sample-size/contiguity gate,False
+ALL,GBC-EW10-30,TEMP-EW10-30,30,10,40,0.8739058704230582,12.609412957694175,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,MIX,R20,10,5,20,0.98263786981375,1.736213018624988,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,T30,R20,10,5,20,1.0105338413742848,-1.0533841374284814,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,LLR20,R20,10,5,20,1.1673228308460557,-16.732283084605548,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,GBC-EW10-30,TEMP-EW10-30,10,5,20,0.9444737370984048,5.552626290159523,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,MIX,R20,10,10,40,0.98263786981375,1.736213018624988,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,T30,R20,10,10,40,1.0105338413742848,-1.0533841374284814,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,LLR20,R20,10,10,40,1.1673228308460557,-16.732283084605548,,,withheld:prespecified sample-size/contiguity gate,False
+EARLY,GBC-EW10-30,TEMP-EW10-30,10,10,40,0.9444737370984048,5.552626290159523,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,MIX,R20,16,5,20,0.9056877831442752,9.431221685572469,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,T30,R20,16,5,20,0.8805501330648492,11.94498669351508,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,LLR20,R20,16,5,20,0.9755111042211816,2.448889577881852,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,GBC-EW10-30,TEMP-EW10-30,16,5,20,0.8441630662428833,15.583693375711672,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,MIX,R20,16,10,40,0.9056877831442752,9.431221685572469,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,T30,R20,16,10,40,0.8805501330648492,11.94498669351508,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,LLR20,R20,16,10,40,0.9755111042211816,2.448889577881852,,,withheld:prespecified sample-size/contiguity gate,False
+LATER,GBC-EW10-30,TEMP-EW10-30,16,10,40,0.8441630662428833,15.583693375711672,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,MIX,R20,4,5,20,0.892753973247298,10.724602675270202,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,T30,R20,4,5,20,0.8339184761281959,16.608152387180407,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,LLR20,R20,4,5,20,0.9609709498566678,3.902905014333225,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,GBC-EW10-30,TEMP-EW10-30,4,5,20,0.8468047328154504,15.319526718454956,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,MIX,R20,4,10,40,0.892753973247298,10.724602675270202,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,T30,R20,4,10,40,0.8339184761281959,16.608152387180407,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,LLR20,R20,4,10,40,0.9609709498566678,3.902905014333225,,,withheld:prespecified sample-size/contiguity gate,False
+BRIDGE,GBC-EW10-30,TEMP-EW10-30,4,10,40,0.8468047328154504,15.319526718454956,,,withheld:prespecified sample-size/contiguity gate,False

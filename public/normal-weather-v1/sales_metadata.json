@@ -1,0 +1,58 @@
+{
+  "version": "SI6_v1.0",
+  "case": "AES Indiana utility9273 residential public research model",
+  "primary_years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "sensitivity_years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "example_year": 2019,
+  "unit": "GWh",
+  "sign": "forecast minus actual",
+  "method_labels": {
+    "R20": "R20",
+    "T40": "T40",
+    "MIX": "MIX",
+    "GBC-EW10-30": "GBC"
+  },
+  "source_release_sha256": "06e5c05536a087a7b887417ebf4673661df29d41590fd5d7dca07935c645b420",
+  "data_exposure": "revised-data historical assessment, methods selected after weather study",
+  "mandatory_disclosures": [
+    "Public research model, not AES operational forecast",
+    "Observed-weather substitution is hindsight",
+    "All challengers worsen primary summer RMSE",
+    "Annual gains are small and sensitive to sales estimation history",
+    "No significance, savings or calibrated-risk claim"
+  ],
+  "bridge": {
+    "E": "P-A",
+    "W": "P-O",
+    "R": "O-A",
+    "identity": "E=W+R",
+    "RMSEs_add": false
+  },
+  "colors": {
+    "R20": "#34495e",
+    "T40": "#b46a2b",
+    "MIX": "#8c659c",
+    "GBC-EW10-30": "#147d87"
+  }
+}

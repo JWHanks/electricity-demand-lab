@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 const root=resolve('dist');const meta=JSON.parse(await readFile(root+'/build-meta.json','utf8'));const checks=[];
 const ck=(name,pass)=>{checks.push({name,passed:!!pass});if(!pass)throw new Error(name);};
-const pages=['index.html','data/index.html','weather/index.html','forecast/index.html','methods/index.html'];
+const pages=['index.html','data/index.html','weather/index.html','normal-weather/index.html','forecast/index.html','methods/index.html'];
 for(const route of pages){const html=await readFile(root+'/'+route,'utf8');
  ck(route+': readable static title',/<h1>[^<]+<\/h1>/.test(html));
  ck(route+': navigation and skip link',html.includes('aria-label="Main navigation"')&&html.includes('href="#main"'));
@@ -20,6 +20,8 @@ const methods=await readFile(root+'/methods/index.html','utf8');
 for(const word of ['Origin-safe evaluation','Retrospective explanation','Exposed reserve','coverage.csv','source_manifest.csv'])ck('methods works without JavaScript: '+word,methods.includes(word));
 const manifest=(await readFile(root+'/publication/SHA256SUMS','utf8')).trim().split('\n');
 for(const line of manifest){const [expected,path]=line.split('  ');const bytes=await readFile(root+'/publication/'+path);ck('A2 bytes unchanged: '+path,createHash('sha256').update(bytes).digest('hex')===expected);}
+const researchManifest=(await readFile(root+'/normal-weather-v1/SHA256SUMS','utf8')).trim().split('\n');
+for(const line of researchManifest){const [expected,path]=line.split('  ');ck('New research bytes unchanged: '+path,createHash('sha256').update(await readFile(root+'/normal-weather-v1/'+path)).digest('hex')===expected);}
 const assets=[];for(const name of await readdir(root+'/assets')){const bytes=await readFile(root+'/assets/'+name);assets.push({name,bytes:bytes.length,gzip_bytes:gzipSync(bytes).length});}
 const total=assets.reduce((sum,a)=>sum+a.bytes,0);ck('All shell JS/CSS combined <1.5 MB without HTTP compression',total<1_500_000);
 ck('Jekyll processing disabled',(await stat(root+'/.nojekyll')).isFile());

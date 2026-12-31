@@ -53,13 +53,13 @@ export function validatePayload(value: unknown, id: string, release: string, p: 
 }
 export const metrics: { requests: {path: string; bytes: number; elapsed: number; kind: string}[] } = { requests: [] };
 export class PublicationClient {
-  readonly base: string; readonly release = 'EDL-publication-2026-12-27-v1';
+  readonly base: string; readonly release: string;
   private fetcher: typeof fetch;
   private metadata = new Map<string, Promise<Dataset>>();
   private cache = new Map<string, { value: Omit<Loaded, 'elapsed' | 'cacheHit'>; estimate: number; decoded: number }>();
   readonly maxRetainedBytes: number;
-  constructor(base: string, fetcher: typeof fetch = fetch, maxRetainedBytes = 32_000_000) {
-    this.base = base.endsWith('/') ? base : base + '/'; this.fetcher = fetcher.bind(globalThis); this.maxRetainedBytes = maxRetainedBytes;
+  constructor(base: string, fetcher: typeof fetch = fetch, maxRetainedBytes = 32_000_000, release = 'EDL-publication-2026-12-27-v1') {
+    this.release = release; this.base = base.endsWith('/') ? base : base + '/'; this.fetcher = fetcher.bind(globalThis); this.maxRetainedBytes = maxRetainedBytes;
   }
   url(path: string): string { return this.base + safePath(path); }
   async dataset(id: string): Promise<Dataset> {
