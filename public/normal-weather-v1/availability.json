@@ -1,0 +1,43 @@
+{
+  "legacy_release": "EDL-publication-2026-12-27-v1",
+  "research_release": "NW-study-2026-12-30-v1",
+  "core_default": {
+    "tab": "comparison",
+    "panel": "FIX40",
+    "sample": "ALL",
+    "geography": "Indiana",
+    "window": "PRIMARY_1_3_5",
+    "methods": [
+      "R20",
+      "MIX",
+      "T40",
+      "GBC-EW10-30"
+    ]
+  },
+  "sales_default": {
+    "panel": "primary",
+    "year": 2019,
+    "season": "annual",
+    "methods": [
+      "R20",
+      "T40",
+      "MIX",
+      "GBC-EW10-30"
+    ]
+  },
+  "detail_geographies": [
+    "National",
+    "Indiana",
+    "Midwest-5"
+  ],
+  "no_48state_detail_selector": true,
+  "no_saved_new_study_profiles_in_this_package": true,
+  "source_sensitivity_pooled_not_arbitrary_state_detail": true,
+  "interval_warning": "Historical bands under-cover; not calibrated risk probabilities",
+  "scenario_support": [
+    "IN"
+  ],
+  "required_source_notes_visible": true,
+  "application_implementation": "not_performed",
+  "deployment": "not_performed"
+}

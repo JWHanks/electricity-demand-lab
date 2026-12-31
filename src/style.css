@@ -31,3 +31,8 @@ main,.site-header,.site-footer{overflow-wrap:anywhere}
 .site-footer{color:#526778}
 
 .hero-aside .weather-key{margin:0 0 1rem;font-size:.86rem;line-height:1.6;color:var(--muted)}.weather-key>div{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.6rem;margin:.45rem 0}.weather-key dt{font-weight:700;color:#0d7069}.weather-key dd{margin:0}
+
+/* New study is isolated from the earlier WN-1 component. */
+.nw-evidence-grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:24px;align-items:start}.nw-sales-grid{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(240px,1fr);gap:24px;align-items:start}.nw-context{padding:24px;background:#edf5f4;border-radius:5px}.nw-context h3{margin-top:0}.nw-study details{margin-top:20px;border-top:1px solid #dce4e8;padding-top:16px}.nw-study summary{font-size:1.05rem;font-weight:600;cursor:pointer;color:#117f79}.nw-detail{margin-top:28px}.nw-detail .table-scroll{max-height:540px;overflow:auto}.nw-detail td{max-width:480px;white-space:normal;overflow-wrap:anywhere}.nw-study .controls{margin-top:24px}.nw-study .chart{min-width:0}.nw-study .tabs{overflow-x:auto;max-width:100%}.site-nav{flex-wrap:wrap}@media(max-width:900px){.nw-evidence-grid,.nw-sales-grid{grid-template-columns:minmax(0,1fr)}.nw-context{padding:18px}}
+
+.nw-evidence-grid>* ,.nw-sales-grid>*{min-width:0;max-width:100%}

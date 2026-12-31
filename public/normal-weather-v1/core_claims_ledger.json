@@ -1,0 +1,242 @@
+[
+  {
+    "id": "C01",
+    "scope": "Abstract; paper 2\u20133; slides2\u20133",
+    "claim": "48 states; 1951\u20132025; fixed 2020 population exposure; DEC15 c=f\u22122",
+    "source": "R8/frozen_protocol.md; d4/results/core_counts.csv",
+    "selection": "Primary HDD65/CDD65; FIX40/ADAPT41/FULL51",
+    "caution": "Revised-data historical assessment; exposed outcomes"
+  },
+  {
+    "id": "C02",
+    "scope": "Paper3; slide3",
+    "claim": "Primary starts 30/29/19; ten-year starts25/24/14",
+    "source": "d4/results/core_counts.csv",
+    "selection": "PRIMARY_1_3_5 versus Y1_10; panel FIX40/ADAPT41/FULL51",
+    "caution": "Overlapping, not independent decades"
+  },
+  {
+    "id": "C03",
+    "scope": "Abstract; paper4; slide4",
+    "claim": "GBC12.855466%; T4012.132938%; MIX7.397540%",
+    "source": "d4/results/core_national_scores.csv",
+    "selection": "panel=FIX40, sample=ALL, outcome_group=BOTH, window=PRIMARY_1_3_5",
+    "caution": "Normalized RMSE skill versus R20; no GBC versus T40 planned test"
+  },
+  {
+    "id": "C04",
+    "scope": "Paper4; AppendixA",
+    "claim": "All35 scores including unfavorable/ineligible cells",
+    "source": "d4/results/core_national_scores.csv; R8/registry_frozen.json",
+    "selection": "ALL,BOTH,PRIMARY_1_3_5; exact method IDs; compare within panel",
+    "caution": "Unavailable means insufficient eligible common history"
+  },
+  {
+    "id": "C05",
+    "scope": "Paper4; slide6",
+    "claim": "Indiana GBC5.0520%, T405.3393%, MIX0.5412%",
+    "source": "d6/tables/geographic_primary.csv",
+    "selection": "geography=Indiana; equal origin/outcome/window weights",
+    "caution": "Descriptive territory result, not routing rule"
+  },
+  {
+    "id": "C06",
+    "scope": "Paper4; slide6 notes",
+    "claim": "Indiana GBC EARLY\u22129.19%, LATER12.13%",
+    "source": "d4/results/core_portfolio_scores.csv",
+    "selection": "geography=IN,FIX40,PRIMARY_1_3_5,BOTH,GBC-EW10-30; EARLY/LATER",
+    "caution": "Era labels are historical, not untouched holdouts"
+  },
+  {
+    "id": "C07",
+    "scope": "Paper4; slide14",
+    "claim": "Balanced25 starts GBC4.09/15.32/25.79/38.12%",
+    "source": "d6/tables/horizons_same_25_starts.csv",
+    "selection": "FIX40 raw errors, first_year1992\u20132016; Y1,Y1_3,Y1_5,Y1_10",
+    "caution": "D6 descriptive reaggregation; no new inference"
+  },
+  {
+    "id": "C08",
+    "scope": "Abstract; paper5; slide5",
+    "claim": "Four planned contrast ratios and98.75% intervals",
+    "source": "d4/results/core_contrasts.csv",
+    "selection": "sample=ALL,block=5; four planned pairs",
+    "caution": "Only MIX/R20 and GBC/TEMP intervals below1; no equivalence"
+  },
+  {
+    "id": "C09",
+    "scope": "Paper5",
+    "claim": "9,999 paired blocks, full origin tensor, block10/decade gates fail",
+    "source": "R8/evaluation_frozen.json; d4/results/core_contrasts.csv",
+    "selection": "Frozen contrast design; block5 and10 disposition",
+    "caution": "Conditional historical bootstrap assumptions"
+  },
+  {
+    "id": "C10",
+    "scope": "Paper5",
+    "claim": "Primary bias R20HDD+159.28,CDD\u221269.29; GBC+65.04,\u221221.20; T40+13.68,\u221229.34DD",
+    "source": "d6/tables/primary_bias_by_outcome.csv",
+    "selection": "FIX40 ALL primary; forecast minus actual",
+    "caution": "Pooled native DD, not kWh"
+  },
+  {
+    "id": "C11",
+    "scope": "Paper5; slide7",
+    "claim": "Five-year revision29starts, native/scaled RMS and paired accuracy",
+    "source": "d6/tables/revision_tradeoff_five_year.csv",
+    "selection": "FIX40,Y1_5; weighted by cells across saved sample groups",
+    "caution": "29 paired starts differ from30-start primary; GBC not stable on every scale"
+  },
+  {
+    "id": "C12",
+    "scope": "Paper6; slide8",
+    "claim": "Descriptive CDD65 C1\u2212C2 gaps IN161.40,FL233.06,CA158.35",
+    "source": "d5/results/construction_levels.csv",
+    "selection": "DESCRIPTIVE_1991_2020,nonleap,county_DD_first,CDD65; C1\u2212C2",
+    "caution": "Construction gap, not official-normal forecast skill"
+  },
+  {
+    "id": "C13",
+    "scope": "Paper6",
+    "claim": "15,768 construction cells and ten-year C1/C2/C3 RMSE",
+    "source": "d5/results/construction_metrics.csv; d5/results/construction_checks.json",
+    "selection": "CDD65,Y1_10,county_DD_first; state IN/FL/CA; exact construction",
+    "caution": "Frozen leap/calendar/smoothing rules"
+  },
+  {
+    "id": "C14",
+    "scope": "Abstract; paper6; slide9",
+    "claim": "Cooling-weighted GBC FL32.58%,IN4.70%; California equal GBC\u22121.87%,MIX\u22127.17%",
+    "source": "d5/results/load_primary_composite.csv",
+    "selection": "FIX40, cases cooling_weighted/equal_sensitivity; state/method as stated",
+    "caution": "Coefficient ratios; not measured energy shares or savings"
+  },
+  {
+    "id": "C15",
+    "scope": "Paper6",
+    "claim": "108,648 origin-matched load cells",
+    "source": "d5/results/load_checks.json",
+    "selection": "Accepted all eligible model/panel/index/window cells",
+    "caution": "Same coefficients for forecast and actual"
+  },
+  {
+    "id": "C16",
+    "scope": "Abstract; paper7; slide10",
+    "claim": "Nominal95% ten-year coverage45.19\u201353.85%",
+    "source": "d4/results/pred_err_summary.csv",
+    "selection": "ALL,EIGHT_STATES,BOTH,level=.95,Y1_10; four methods",
+    "caution": "Dependent pooled cells; 13 outer starts; not calibrated risk"
+  },
+  {
+    "id": "C17",
+    "scope": "Paper7",
+    "claim": "Outer starts31/27/23/13; decade calibration12\u201324cohorts",
+    "source": "d4/results/pred_err_summary.csv; d4/results/verification.json",
+    "selection": "H1,3,5,10 and frozen calibration support",
+    "caution": "No independent-binomial interval"
+  },
+  {
+    "id": "C18",
+    "scope": "Abstract; paper7; slide11",
+    "claim": "1,500 histories; 200outer\u00d7100inner; both blocks3/5;60million paths",
+    "source": "d5/results/simulation_execution.json; d5/results/simulation_checks.json",
+    "selection": "All three500-history cases completed",
+    "caution": "Common streams preserve paired comparisons"
+  },
+  {
+    "id": "C19",
+    "scope": "Paper7; slide11",
+    "claim": "Cooler HDD65 nominal95 decade coverage stationary91.2/89.4; changing mean37.6/89.4/78.4, realized71.8/91.8/85.2",
+    "source": "d5/results/simulation_metrics.csv",
+    "selection": "climate=M12C,outcome=HDD65,block=3,window=Y1_10,nominal=95; stationary/changing; R20,T30,MIX",
+    "caution": "Simulation-specific known-mean case, not empirical calibration"
+  },
+  {
+    "id": "C20",
+    "scope": "Paper7",
+    "claim": "Largest marginal coverage MCSE2.24pp; finite-inner weather variance remains",
+    "source": "d5/results/simulation_metrics.csv",
+    "selection": "max coverage_MCSE; inner_MC_variance=weather_variance/100",
+    "caution": "Outer conditional-mean variance not identified parameter uncertainty"
+  },
+  {
+    "id": "C21",
+    "scope": "Paper8",
+    "claim": "Daily/native T40 skill14.55/16.12%; MIX8.78/10.49%;136support cases",
+    "source": "d4/results/source_scores.csv; d4/results/failure_classification.json",
+    "selection": "ALL,BOTH,FIX40,PRIMARY_1_3_5, daily1968/native1968",
+    "caution": "Different exposure/product; no complete normalized station contest"
+  },
+  {
+    "id": "C22",
+    "scope": "Paper8; slide12",
+    "claim": "420 required IN files;96scenario rows; FL/CA unavailable",
+    "source": "d5/results/scenario_checks.json; d5/results/scenario_dispositions.json",
+    "selection": "All3fixedmodels; four valid neighbors mandatory",
+    "caution": "Coastal missing baseline witnesses retained"
+  },
+  {
+    "id": "C23",
+    "scope": "Paper8; slide12",
+    "claim": "IN CDD changes30.90/34.36% in2031\u201340 and48.21/56.99% in2041\u201350; corresponding HDDdeclines",
+    "source": "d5/results/scenario_changes.csv",
+    "selection": "state=IN,model=EQUAL_THREE_MODEL_DESCRIPTIVE_MEAN,ssp245/ssp370; observed1991\u20132020 baseline",
+    "caution": "Conditional delta scenarios; no likelihood or risk band"
+  },
+  {
+    "id": "C24",
+    "scope": "Paper8; slide15",
+    "claim": "All25December2000\u201324issues attempted;18fullrosters;4320forecastcells;1980actual-monthflags;0completeannual",
+    "source": "d5/results/steo_checks.json; d5/results/steo_issue_audit.csv",
+    "selection": "Frozen following-December alignment",
+    "caution": "December of target still projected; own-product comparison"
+  },
+  {
+    "id": "C25",
+    "scope": "Paper8; slide15",
+    "claim": "20 current station products;0certified original-vintage products",
+    "source": "d5/results/official_normal_checks.json; d5/results/official_normal_release_evidence.json",
+    "selection": "All requested station/reference-period products",
+    "caution": "Current files do not certify historical issue vintages"
+  },
+  {
+    "id": "C26",
+    "scope": "Paper8; slide15",
+    "claim": "Later EIA audit200annualseries over targets2016\u201325; U.S.HDDRMSE239.22bias154.00;CDDRMSE124.95bias\u221299.78",
+    "source": "d5/results/steo_later_actual_annual_metrics.csv; d5/results/steo_later_actual_checks.json",
+    "selection": "US codesZWHDPUS/ZWCDPUS;10targets each; all20region/outcome series",
+    "caution": "Post-freeze exploratory, separate verification vintage; no candidate-versus-EIA claim"
+  },
+  {
+    "id": "C27",
+    "scope": "Paper2",
+    "claim": "Lexington nearest-cell approximation annual sensitivity0.273DD",
+    "source": "d1; R8/frozen_protocol.md; master D1-001 amendment",
+    "selection": "Virginia alternative Rockbridge representation diagnostic",
+    "caution": "Approximation difference, not truth-error bound"
+  },
+  {
+    "id": "C28",
+    "scope": "Paper2",
+    "claim": "Earliest truly post-freeze primary issueDec15,2027 for2028targets",
+    "source": "R8/frozen_protocol.md",
+    "selection": "December2026 design freeze; primaryDEC15 c=f\u22122",
+    "caution": "Prospective rule, not fresh historical holdout"
+  },
+  {
+    "id": "C29",
+    "scope": "Paper1,3; slide16",
+    "claim": "Adaptations differ from original literature implementations",
+    "source": "d6/footnotes.json; R8/registry_frozen.json",
+    "selection": "L1/L2/L3 methodological sources; exact frozen variants",
+    "caution": "No replication claim or new-method novelty assumption"
+  },
+  {
+    "id": "C30",
+    "scope": "Paper10",
+    "claim": "No scientific refits/new inferential tests; Qreconciliation<1e\u221212",
+    "source": "d6/synthesis_checks.json; d6/sources/results_provenance.json",
+    "selection": "All29 FIX40 primary Q values reconstructed from errors",
+    "caution": "D6 editorial/descriptive synthesis only"
+  }
+]

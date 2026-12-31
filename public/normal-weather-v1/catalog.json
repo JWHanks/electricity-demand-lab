@@ -1,0 +1,194 @@
+{
+  "release": "NW-study-2026-12-30-v1",
+  "datasets": [
+    {
+      "dataset": "nw_all_primary_scores",
+      "rows": 353,
+      "partitions": 11,
+      "metadata_path": "metadata/nw_all_primary_scores.json",
+      "source_member": "tables/all_primary_scores.csv",
+      "source_sha256": "cb406f818257b0649b4c0981e620935c19559017529f2a318a35cf0ce73d87a9",
+      "note": "Matched panels are separate experiments. Primary equal-weight1/3/5-year normalized squared loss. Compare within panel/sample only."
+    },
+    {
+      "dataset": "nw_all_35_methods",
+      "rows": 35,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_all_35_methods.json",
+      "source_member": "tables/all_35_methods.csv",
+      "source_sha256": "86de3617e4e4424d85c6f40ccc1828c931a3686075567e6f2fc1ad7921675e45",
+      "note": "Null means method absent from history-matched panel, never zero skill. Percentages already scaled."
+    },
+    {
+      "dataset": "nw_geographic_primary",
+      "rows": 87,
+      "partitions": 3,
+      "metadata_path": "metadata/nw_geographic_primary.json",
+      "source_member": "tables/geographic_primary.csv",
+      "source_sha256": "fa2997425647d3dd422a7393df09cb6cb44cf581f0a023d1cf5015c3732eec20",
+      "note": "FIX40 ALL, primary1/3/5-year composite,30 starts1992\u20132021. Available local summaries only Indiana and Midwest-5. National is48-state equal-state assessment."
+    },
+    {
+      "dataset": "nw_horizons_same_25_starts",
+      "rows": 145,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_horizons_same_25_starts.json",
+      "source_member": "tables/horizons_same_25_starts.csv",
+      "source_sha256": "0a2ce261ea54c59588ccbd6d2ecbbeda876a8585d7190419271ed8517e529f49",
+      "note": "FIX40 ALL common25 starts1992\u20132016, deliberately matched across horizons. Distinct from full-support primary30."
+    },
+    {
+      "dataset": "nw_sample_counts",
+      "rows": 72,
+      "partitions": 3,
+      "metadata_path": "metadata/nw_sample_counts.json",
+      "source_member": "tables/sample_counts.csv",
+      "source_sha256": "889d18c96c379b0dbc4191c0c06315d59182b61dd61f4cc7e288e36feb9b7db2",
+      "note": "Overlapping start years are not independent experiments. BRIDGE can have zero support."
+    },
+    {
+      "dataset": "nw_national_era",
+      "rows": 10,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_national_era.json",
+      "source_member": "tables/national_era.csv",
+      "source_sha256": "21f39aed27845d710b3a1d262b43b6790c68ce8f8fac25fb127868c1aa6606fc",
+      "note": "FIX40 selected methods only. EARLY/LATER/BRIDGE definitions from frozen protocol. No independent holdout."
+    },
+    {
+      "dataset": "nw_method_inventory",
+      "rows": 35,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_method_inventory.json",
+      "source_member": "tables/method_inventory.csv",
+      "source_sha256": "2b4b08689aa96c22bc89e8ea3ffea8161469d7806b423eb6799a6e42c66ae18f",
+      "note": "All35 frozen algorithms, exact method strings preserved. Definitions differ from earlier WN-1."
+    },
+    {
+      "dataset": "nw_planned_contrasts",
+      "rows": 32,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_planned_contrasts.json",
+      "source_member": "tables/planned_contrasts.csv",
+      "source_sha256": "02c600bc6bf40d4d35b8ddda1a297918c28d768e1d5ca03761f3e38d80bb96cc",
+      "note": "Four prespecified contrasts, not candidate-versus-R20 for every method. GBC control is TEMP pool. Gate failures and missing bounds remain."
+    },
+    {
+      "dataset": "nw_primary_bias_by_outcome",
+      "rows": 58,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_primary_bias_by_outcome.json",
+      "source_member": "tables/primary_bias_by_outcome.csv",
+      "source_sha256": "abb6d92d9acf29abc168d52e4972ab610af3b9c514101ae363c99616a8c1f85f",
+      "note": "FIX40 ALL30 primary starts; native bias/RMSE separated by HDD65/CDD65. Not the national normalized ranking."
+    },
+    {
+      "dataset": "nw_revision_tradeoff_five_year",
+      "rows": 5,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_revision_tradeoff_five_year.json",
+      "source_member": "tables/revision_tradeoff_five_year.csv",
+      "source_sha256": "4ff6c41ab4d0495e022227bf6120b5448074efad6ff7a942dc041ce85f40230a",
+      "note": "FIX40 five-year same-target paired29 starts. Native and scaled revision stability differ."
+    },
+    {
+      "dataset": "nw_load_primary",
+      "rows": 873,
+      "partitions": 9,
+      "metadata_path": "metadata/nw_load_primary.json",
+      "source_member": "tables/load_primary.csv",
+      "source_sha256": "8e624e37ff50b958963e62ede246bd09ef3817f30ae09d1e8ce97c7a58b20279",
+      "note": "Illustrative heating/cooling-response index, not measured kWh or operational sales.90 cells in FIX40 represent30 starts times3 horizons."
+    },
+    {
+      "dataset": "nw_construction_levels",
+      "rows": 3780,
+      "partitions": 6,
+      "metadata_path": "metadata/nw_construction_levels.json",
+      "source_member": "tables/construction_levels.csv",
+      "source_sha256": "d8bbd19febce50491b2baca84f6f3a0ea3f39a4df75a093d9f260ae638c012e4",
+      "note": "IN/FL/CA only. Separate descriptive1991\u20132020 from origin-based reference. Keep county-first and state-first constructions distinct."
+    },
+    {
+      "dataset": "nw_construction_errors",
+      "rows": 2052,
+      "partitions": 12,
+      "metadata_path": "metadata/nw_construction_errors.json",
+      "source_member": "tables/construction_errors.csv",
+      "source_sha256": "4014b70308c0946965b3f314366b77ed325e2d03ead1db892fda1ed7196f8bad",
+      "note": "Separate construction/source experiment, available states and outcomes only. Do not mix with primary method ranking."
+    },
+    {
+      "dataset": "nw_predictive_coverage",
+      "rows": 40,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_predictive_coverage.json",
+      "source_member": "tables/predictive_coverage.csv",
+      "source_sha256": "cca0982b960b591d32abd159819a1f00fb9be29ac6515981fefed5ed3303dee2",
+      "note": "Eight-state pooled assessment. Nominal95% ten-year bands cover only about45\u201354%. Bands are not calibrated planning probabilities."
+    },
+    {
+      "dataset": "nw_simulation",
+      "rows": 1440,
+      "partitions": 3,
+      "metadata_path": "metadata/nw_simulation.json",
+      "source_member": "tables/simulation.csv",
+      "source_sha256": "54e8c93c54ccbbd674c78e08f4df966adade602fbc16805259e12f13f79f6331",
+      "note": "Known-process expected-climate/realized-weather simulation, not calibration of historical intervals. MC error and target labels retained."
+    },
+    {
+      "dataset": "nw_scenario",
+      "rows": 96,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_scenario.json",
+      "source_member": "tables/scenario.csv",
+      "source_sha256": "2240964d5f7d2e612525323a2ec4e15cbc4ecfdf21045c5311d62e7c2d1327c6",
+      "note": "Indiana only, three conditional models, SSPs not probabilities. Florida/California unavailable under neighbor rules. No interpolation."
+    },
+    {
+      "dataset": "nw_source_scores",
+      "rows": 35765,
+      "partitions": 24,
+      "metadata_path": "metadata/nw_source_scores.json",
+      "source_member": "tables/source_scores.csv",
+      "source_sha256": "f244d22d91f4a10d33dc3bc859e00733c59a1d835ddd128a8ad295c5348be2be",
+      "note": "Separate observational-source/clock/sensitivity comparisons. Compare only matched source/panel/window/sample/outcome support. Rankable flags bind."
+    },
+    {
+      "dataset": "nw_benchmark_later_audit",
+      "rows": 20,
+      "partitions": 1,
+      "metadata_path": "metadata/nw_benchmark_later_audit.json",
+      "source_member": "tables/benchmark_later_audit.csv",
+      "source_sha256": "d1ec7feadc5a04f5734d5483585f1004da15ff7705dbee049de4b49c4b57cba5",
+      "note": "Post-freeze exploratory institutional verification. Not an apples-to-apples candidate skill comparison."
+    },
+    {
+      "dataset": "sales_monthly",
+      "rows": 912,
+      "partitions": 19,
+      "metadata_path": "metadata/sales_monthly.json",
+      "source_member": "si6/handoff/monthly.csv",
+      "source_sha256": "d37331d75175c0c1a4ce15fdc7415363ea94111f27fdb6ea46522b2691a5dcfc",
+      "note": "Four methods, same coefficients/customer forecasts. P normal-input, O hindsight, A actual. Positive E forecast minus actual. Primary ten-year model; sensitivity fifteen-year."
+    },
+    {
+      "dataset": "sales_annual_summer",
+      "rows": 152,
+      "partitions": 4,
+      "metadata_path": "metadata/sales_annual_summer.json",
+      "source_member": "si6/handoff/annual_summer.csv",
+      "source_sha256": "6560ac13798ece4529e8bd782dd283063104f26b956e168ccb0bd8eb02e46426",
+      "note": "Annual totals and June\u2013September totals are separate. Compare all method rows within identical years."
+    },
+    {
+      "dataset": "sales_metrics",
+      "rows": 24,
+      "partitions": 6,
+      "metadata_path": "metadata/sales_metrics.json",
+      "source_member": "si6/handoff/metrics.csv",
+      "source_sha256": "ec993c5a9bd5de6f11b0c0bec40c0d2b797fcece5a5db4a29ea2a141a5f8ca4b",
+      "note": "primary_all12 years2013\u20132024; primary_matched7 and sensitivity15_matched7 share2018\u20132024. Positive RMSE improvement percent means lower error; fractions must not be rescaled twice."
+    }
+  ]
+}
