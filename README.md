@@ -43,3 +43,7 @@ Runtime dependency licenses are included in `public/THIRD_PARTY_NOTICES.txt`. Or
 ## Normal Weather Study integration candidate
 
 Adds `/normal-weather/index.html` with comparison, input construction, uncertainty, source checks and a public AES Indiana residential sales illustration. The earlier WN-1 Weather Lab remains separate. New data release `NW-study-2026-12-30-v1` lives under `public/normal-weather-v1/`; its 21 datasets and 110 partitions are frozen D7 exports. No research models are rerun by the application. See [integration verification](docs/Normal_Weather_Integration_Verification.md). Publishing this candidate remains a separate explicit action.
+
+## Editorial weather-study page
+
+The approved January 2027 layout puts the introduction and key insights above a saved-data explorer at `/normal-weather/index.html`. The original detailed study tabs remain at `/normal-weather/research.html`; existing `?view=...` links continue to work. See [layout and preservation details](docs/Weather_Editorial_Layout.md). Both frozen data releases are unchanged.
