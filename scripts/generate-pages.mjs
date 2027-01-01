@@ -34,3 +34,5 @@ await mkdir('public',{recursive:true});await writeFile('public/.nojekyll','');
 await writeFile('normal-weather/index.html',await renderWeatherEditorial());
 
 await writeFile('weather/index.html',await readFile('scripts/initial-weather-editorial.html','utf8'));
+
+await writeFile('index.html',await readFile('scripts/findings-editorial.html','utf8'));
