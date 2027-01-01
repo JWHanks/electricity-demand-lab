@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 const root=resolve('dist');const meta=JSON.parse(await readFile(root+'/build-meta.json','utf8'));const checks=[];
 const ck=(name,pass)=>{checks.push({name,passed:!!pass});if(!pass)throw new Error(name);};
-const pages=['index.html','data/index.html','weather/index.html','normal-weather/index.html','forecast/index.html','methods/index.html'];
+const pages=['index.html','data/index.html','weather/index.html','normal-weather/index.html','normal-weather/research.html','forecast/index.html','methods/index.html'];
 for(const route of pages){const html=await readFile(root+'/'+route,'utf8');
  ck(route+': readable static title',/<h1>[^<]+<\/h1>/.test(html));
  ck(route+': navigation and skip link',html.includes('aria-label="Main navigation"')&&html.includes('href="#main"'));
