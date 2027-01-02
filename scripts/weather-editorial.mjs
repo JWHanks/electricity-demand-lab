@@ -19,5 +19,5 @@ export async function renderWeatherEditorial(){
  const coverage=(await load('nw_predictive_coverage')).filter(r=>r.level===.95&&r.window==='Y10');
  if(geo.length!==87||sales.length!==8||coverage.length!==4)throw new Error('Editorial support changed');
  const template=await readFile('scripts/normal-weather-editorial.html','utf8');
- return template.replace('__DATA__',JSON.stringify({geo,sales,coverage,winter,winterBroader}).replaceAll('<','\\u003c')).replace('__RELEASE_LABEL__',process.env.PUBLIC_RELEASE==='true'?'Archived research · 2026':'Private release candidate');
+ return template.replace('__DATA__',JSON.stringify({geo,sales,coverage,winter,winterBroader}).replaceAll('<','\\u003c')).replace('<span class="badge">__RELEASE_LABEL__</span>',process.env.PUBLIC_RELEASE==='true'?'':'<span class="badge">Private release candidate</span>');
 }
