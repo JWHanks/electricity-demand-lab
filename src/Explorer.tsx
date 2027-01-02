@@ -11,6 +11,22 @@ const allBases=['auto',...Object.keys(years).flatMap(y=>[y,...Array.from({length
 const rules={geo:{default:'IN',values:Object.keys(geos)},sector:{default:'ALL',values:Object.keys(sectors)},frequency:{default:'A',values:['M','A']},measure:{default:'sales_mwh',values:Object.keys(measures)},view:{default:'level',values:['level','yoy','index']},from:{default:'2003',values:Object.keys(years)},to:{default:'2025',values:Object.keys(years)},base:{default:'auto',values:allBases},trends:{default:'hidden',values:['hidden','shown']},...Object.fromEntries(Array.from({length:5},(_,i)=>['c'+(i+1),{default:'none',values:Object.keys(comparisons)}]))};
 const request=(geo:string,frequency:string):{id:string;context:Context}=>geo==='MW5'?{id:'eia_mw5',context:{frequency}}:{id:'eia_history',context:{geography:geo,frequency}};
 const label=(s:Selection)=>geos[s.geo]+' · '+sectors[s.sector as keyof typeof sectors];
+function ComparisonChoices({choices,defaultSector,onChange}:{choices:Record<string,string>;defaultSector:string;onChange:(key:string,value:string)=>void}) {
+ const slots=Array.from({length:5},(_,i)=>'c'+(i+1));
+ const firstEmpty=slots.find(key=>choices[key]==='none');
+ return <details className="provenance"><summary>Add or change comparisons (up to five additional series)</summary>
+ <p>Choose a location, then its customer class. Each new comparison starts with the main chart’s class; you can change it independently. Another row appears when you add a series.</p>
+ <div className="comparison-list">{slots.filter(key=>choices[key]!=='none'||key===firstEmpty).map(key=>{
+  const [geo,sector]=choices[key]==='none'?['none',defaultSector]:choices[key].split(':');
+  const number=key.slice(1);
+  return <fieldset className="comparison-row" key={key}><legend>Comparison {number}</legend>
+   <Select label={'Comparison '+number+' location'} value={geo} options={{none:'Choose a location…',...geos}} onChange={v=>onChange(key,v==='none'?'none':v+':'+sector)}/>
+   {geo!=='none'?<><Select label={'Comparison '+number+' customer class'} value={sector} options={sectors} onChange={v=>onChange(key,geo+':'+v)}/><button className="button secondary" aria-label={'Remove comparison '+number} onClick={()=>onChange(key,'none')}>Remove</button></>:<p className="small">Select a location to add its series.</p>}
+  </fieldset>;
+ })}</div>
+ <p className="small">Duplicate selections appear once. All series share the measure, frequency, transformation and date range. Compare the US with states using growth since a starting year or change from a year earlier.</p>
+ </details>;
+}
 function Trends({geo,from,to,reset}:{geo:string;from:string;to:string;reset:()=>void}){
  const result=useArchive([request(geo,'A')]);const source=result.data[0]?.rows||[];
  const accounting=useMemo(()=>annualAccounting(source,geo,from,to),[source,geo,from,to]);
@@ -41,7 +57,7 @@ export default function Explorer(){
  const baseOptions=Object.fromEntries([['auto','First common valid period in range'],...bases.map(t=>[t,t])]);if(s.base!=='auto'&&!baseOptions[s.base])baseOptions[s.base]=s.base+' · unavailable for this selection';
  return <><Notice items={notices}/><section className="workspace" aria-label="Historical data explorer"><div className="workspace-heading"><div><span className="eyebrow">Historical observations</span><h2>Choose what to explore</h2></div><span className="stage-tag">EIA Data Explorer</span></div>
  <div className="controls"><Select label="Location" value={s.geo} options={geos} onChange={v=>set('geo',v)}/><Select label="Customer class" value={s.sector} options={sectors} onChange={v=>set('sector',v)}/><Select label="Time period" value={s.frequency} options={{M:'Monthly',A:'Annual'}} onChange={v=>set('frequency',v)}/><Select label="What to explore" value={s.measure} options={measures} onChange={v=>set('measure',v)}/><Select label="How to compare" value={s.view} options={{level:'Total amount',yoy:'Change from a year earlier',index:'Growth since a starting year'}} onChange={v=>set('view',v)}/><Select label="From year" value={s.from} options={years} onChange={v=>set('from',v)}/><Select label="Through year" value={s.to} options={years} onChange={v=>set('to',v)}/>{s.view==='index'&&<Select label="Common base period" value={s.base} options={baseOptions} onChange={v=>set('base',v)}/>}</div>
- <details className="provenance"><summary>Compare geographies or customer classes (up to five additional series)</summary><div className="controls">{Array.from({length:5},(_,i)=><Select key={i} label={'Comparison '+(i+1)} value={s['c'+(i+1)]} options={comparisons} onChange={v=>set('c'+(i+1),v)}/>)}</div><p>Duplicate selections appear once. All series share measure, frequency, transformation and date range. Compare US with states using an index or percentage change.</p></details>
+ <ComparisonChoices choices={s} defaultSector={s.sector} onChange={set}/>
  <LoadState {...result}>{blocked?<div className="load-state" role="status"><h3>{mixedScale?'Choose a comparable scale':'No common valid index base'}</h3><p>{mixedScale?'US and state/region levels differ greatly. Choose Index or Year-over-year change, or remove the comparison.':'Select a common accepted nonzero base period. Changing frequency or coverage can make a previously selected base unavailable.'}</p></div>:accepted?<><Evidence kind="Observed · revised vintage">{accepted.toLocaleString()} accepted display values · {missing.toLocaleString()} missing/ineligible periods · {selections.length} series · {unit}{s.view==='index'?' · base '+base:''}</Evidence>
  <Chart x={x} series={series} unit={unit} description={`${measures[s.measure as keyof typeof measures]}, ${s.frequency==='M'?'monthly':'annual'}. ${s.view==='index'?'Each series indexed to the same '+base+' base period.':s.view==='yoy'?'Change from the same calendar period one year earlier.':'Accepted source levels.'} Nulls and classification-incompatible class ratios remain gaps.`}/>
  </>:<div className="load-state" role="status"><h3>No accepted values in this selection</h3><p>{Number(s.from)>Number(s.to)?'The start year must precede the end year.':'This measure, class or period has no accepted comparable values. Missing observations are not filled.'}</p></div>}
