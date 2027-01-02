@@ -6,6 +6,7 @@ const root=resolve('dist');const meta=JSON.parse(await readFile(root+'/build-met
 const ck=(name,pass)=>{checks.push({name,passed:!!pass});if(!pass)throw new Error(name);};
 const pages=['index.html','data/index.html','weather/index.html','weather/research.html','normal-weather/index.html','normal-weather/research.html','forecast/index.html','forecast/research.html','methods/index.html'];
 for(const route of pages){const html=await readFile(root+'/'+route,'utf8');
+ ck(route+': shared masthead',html.includes('class="edl-masthead"')&&html.includes('site-header.css'));
  ck(route+': readable static title',/<h1>[^<]+<\/h1>/.test(html));
  ck(route+': navigation and skip link',html.includes('aria-label="Main navigation"')&&html.includes('href="#main"'));
  ck(route+': exactly one current nav item',(html.match(/aria-current="page"/g)||[]).length===1);

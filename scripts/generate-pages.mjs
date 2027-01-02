@@ -1,3 +1,4 @@
+import {applySiteHeader} from './site-header.mjs';
 import {eiaEditorial} from './eia-editorial.mjs';
 import {renderWeatherEditorial} from './weather-editorial.mjs';
 import {homeArticle,methodsArticle} from './editorial.mjs';
@@ -37,3 +38,9 @@ await writeFile('weather/index.html',await readFile('scripts/initial-weather-edi
 await writeFile('index.html',await readFile('scripts/findings-editorial.html','utf8'));
 
 await writeFile('forecast/index.html',await readFile('scripts/forecast-editorial.html','utf8'));
+
+// Apply one masthead to every generated page, including standalone editorials.
+for (const route of ['index.html','data/index.html','weather/index.html','weather/research.html','normal-weather/index.html','normal-weather/research.html','forecast/index.html','forecast/research.html','methods/index.html']) {
+  const html = await readFile(route, 'utf8');
+  await writeFile(route, applySiteHeader(html, route, process.env.PUBLIC_RELEASE === 'true'));
+}
