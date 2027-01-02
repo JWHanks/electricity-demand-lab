@@ -9,7 +9,7 @@ for(const route of pages){const html=await readFile(root+'/'+route,'utf8');
  ck(route+': readable static title',/<h1>[^<]+<\/h1>/.test(html));
  ck(route+': navigation and skip link',html.includes('aria-label="Main navigation"')&&html.includes('href="#main"'));
  ck(route+': exactly one current nav item',(html.match(/aria-current="page"/g)||[]).length===1);
- ck(route+': private-review designation',meta.public_release?html.includes('Archived research · 2026'):html.includes('Private release candidate'));
+ ck(route+': release labeling',meta.public_release?!html.includes('Archived research · 2026')&&!html.includes('Private release candidate'):html.includes('Private release candidate'));
  for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
   const href=match[1];if(href.startsWith('#')||href.startsWith('data:')||href.startsWith('http'))continue;
   const url=new URL(href,'https://example.invalid'+meta.base+route);ck('same-prefix link '+href,url.pathname.startsWith(meta.base));
